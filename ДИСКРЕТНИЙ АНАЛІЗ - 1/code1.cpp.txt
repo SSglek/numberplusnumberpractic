@@ -1,0 +1,134 @@
+#include <iostream>
+
+using namespace std;
+
+const int INF = 1e9;
+const int N = 10;
+
+int main() {
+    int adj[N][N] = {
+        {0, 0, 1, 1, 0, 0, 0, 1, 0, 0},
+        {0, 0, 0, 1, 0, 0, 0, 1, 0, 0},
+        {0, 1, 0, 0, 1, 0, 0, 0, 0, 1},
+        {1, 0, 0, 0, 0, 1, 0, 0, 0, 0},
+        {0, 1, 0, 0, 1, 0, 0, 1, 0, 0},
+        {0, 0, 0, 1, 0, 0, 0, 0, 0, 1},
+        {0, 0, 1, 0, 0, 1, 0, 1, 0, 0},
+        {1, 0, 0, 1, 0, 0, 1, 0, 1, 0},
+        {0, 1, 0, 0, 1, 0, 0, 0, 0, 0},
+        {1, 0, 0, 0, 1, 0, 0, 0, 0, 1}
+    };
+
+    int** dist = new int*[N];
+    int** reach = new int*[N];
+    for (int i = 0; i < N; ++i) {
+        dist[i] = new int[N];
+        reach[i] = new int[N];
+    }
+
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < N; ++j) {
+            if (i == j) dist[i][j] = 0;
+            else if (adj[i][j] == 1) dist[i][j] = 1;
+            else dist[i][j] = INF;
+        }
+    }
+
+    for (int k = 0; k < N; ++k) {
+        for (int i = 0; i < N; ++i) {
+            for (int j = 0; j < N; ++j) {
+                if (dist[i][k] < INF && dist[k][j] < INF) {
+                    dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]);
+                }
+            }
+        }
+    }
+
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < N; ++j) {
+            reach[i][j] = (dist[i][j] < INF) ? 1 : 0;
+        }
+    }
+
+    cout << "--- Матриця відстаней ---\n";
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < N; ++j) {
+            if (dist[i][j] == INF) cout << "INF\t";
+            else cout << dist[i][j] << "\t";
+        }
+        cout << "\n";
+    }
+
+    cout << "\n--- Матриця досяжності ---\n";
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < N; ++j) {
+            cout << reach[i][j] << " ";
+        }
+        cout << "\n";
+    }
+
+    bool isStrong = true;
+    bool isUnilateral = true;
+
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < N; ++j) {
+            if (reach[i][j] == 0) isStrong = false;
+            if (reach[i][j] == 0 && reach[j][i] == 0) isUnilateral = false;
+        }
+    }
+
+    int** weak_dist = new int*[N];
+    for (int i = 0; i < N; ++i) {
+        weak_dist[i] = new int[N];
+    }
+
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < N; ++j) {
+            if (i == j) weak_dist[i][j] = 0;
+            else if (adj[i][j] == 1 || adj[j][i] == 1) weak_dist[i][j] = 1;
+            else weak_dist[i][j] = INF;
+        }
+    }
+
+    for (int k = 0; k < N; ++k) {
+        for (int i = 0; i < N; ++i) {
+            for (int j = 0; j < N; ++j) {
+                if (weak_dist[i][k] < INF && weak_dist[k][j] < INF) {
+                    weak_dist[i][j] = min(weak_dist[i][j], weak_dist[i][k] + weak_dist[k][j]);
+                }
+            }
+        }
+    }
+
+    bool isWeak = true;
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < N; ++j) {
+            if (weak_dist[i][j] == INF) {
+                isWeak = false;
+                break;
+            }
+        }
+    }
+
+    cout << "\n--- Вид зв'язності орграфа ---\n";
+    if (isStrong) {
+        cout << "Орграф сильно зв'язний.\n";
+    } else if (isUnilateral) {
+        cout << "Орграф однобічно зв'язний.\n";
+    } else if (isWeak) {
+        cout << "Орграф слабко зв'язний.\n";
+    } else {
+        cout << "Орграф незв'язний.\n";
+    }
+
+    for (int i = 0; i < N; ++i) {
+        delete[] dist[i];
+        delete[] reach[i];
+        delete[] weak_dist[i];
+    }
+    delete[] dist;
+    delete[] reach;
+    delete[] weak_dist;
+
+    return 0;
+}

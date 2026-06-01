@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Петрик Іван — Веброзробник</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="logo" aria-label="На головну">
+        <svg class="logo__svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="8" fill="var(--accent)"/>
+          <text x="20" y="28" text-anchor="middle" font-family="Syne" font-weight="800" font-size="18" fill="var(--bg)">PI</text>
+        </svg>
+        <span class="logo__text">Петрик<em>Іван</em></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основна навігація">
+        <ul class="nav__list">
+          <li><a href="#about"   class="nav__link">Про мене</a></li>
+          <li><a href="#projects" class="nav__link">Проєкти</a></li>
+          <li><a href="#skills"  class="nav__link">Навички</a></li>
+          <li><a href="#contact" class="nav__link">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="theme-btn" id="themeBtn" aria-label="Перемкнути тему" title="Перемкнути тему">
+          <span class="theme-btn__icon theme-btn__icon--sun" aria-hidden="true">☀</span>
+          <span class="theme-btn__icon theme-btn__icon--moon" aria-hidden="true">☽</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════ HERO ════════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="container hero__inner">
+      <div class="hero__content reveal">
+        <span class="hero__badge">Доступний для роботи</span>
+        <h1 class="hero__title">Ласкаво просимо<br/>на сайт<br/><em>Петрика Івана!</em></h1>
+        <p class="hero__sub">Я створюю креативні вебрішення</p>
+        <div class="hero__actions">
+          <a href="#projects" class="btn btn--primary">Мої проєкти</a>
+          <a href="#about"    class="btn btn--ghost">Дізнатися більше</a>
+        </div>
+      </div>
+      <div class="hero__visual reveal reveal--right">
+        <div class="hero__blob-wrap">
+          <svg class="hero__blob" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="blobGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="var(--accent2)" stop-opacity="0.1"/>
+              </radialGradient>
+            </defs>
+            <path class="blob-shape" fill="url(#blobGrad)" d="M200,60 C280,40 360,120 350,200 C340,280 270,360 190,355 C110,350 40,275 45,195 C50,115 120,80 200,60Z"/>
+          </svg>
+          <div class="hero__avatar">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="100" fill="var(--surface)"/>
+              <circle cx="100" cy="80" r="38" fill="var(--accent)" opacity=".7"/>
+              <ellipse cx="100" cy="175" rx="58" ry="38" fill="var(--accent2)" opacity=".5"/>
+              <circle cx="100" cy="80" r="30" fill="var(--text-primary)"/>
+              <circle cx="92"  cy="76" r="5"  fill="var(--bg)"/>
+              <circle cx="108" cy="76" r="5"  fill="var(--bg)"/>
+              <path d="M88 94 Q100 105 112 94" stroke="var(--bg)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="hero__code-card">
+            <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
+            <pre><code><span class="ct">const</span> dev = {
+  name: <span class="cs">"Петрик Іван"</span>,
+  role: <span class="cs">"Frontend Dev"</span>,
+  open: <span class="cb">true</span>
+};</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll-hint" aria-hidden="true">
+      <span>Скролити</span>
+      <svg width="18" height="28" viewBox="0 0 18 28"><rect x="1" y="1" width="16" height="26" rx="8" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="9" cy="8" r="3" fill="currentColor" class="scroll-dot"/></svg>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ ABOUT ═══════════════════════════════════ -->
+  <section class="section about" id="about">
+    <div class="container about__inner">
+      <div class="about__photo-wrap reveal reveal--left">
+        <div class="about__photo">
+          <svg viewBox="0 0 300 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="360" rx="24" fill="var(--surface)"/>
+            <circle cx="150" cy="120" r="65" fill="var(--accent)" opacity=".15"/>
+            <circle cx="150" cy="120" r="50" fill="var(--accent)" opacity=".3"/>
+            <circle cx="150" cy="115" r="38" fill="var(--text-primary)"/>
+            <circle cx="140" cy="110" r="7" fill="var(--bg)"/>
+            <circle cx="160" cy="110" r="7" fill="var(--bg)"/>
+            <path d="M136 130 Q150 145 164 130" stroke="var(--bg)" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <rect x="60" y="230" width="180" height="12" rx="6" fill="var(--accent)" opacity=".4"/>
+            <rect x="80" y="255" width="140" height="10" rx="5" fill="var(--text-secondary)" opacity=".3"/>
+            <rect x="90" y="278" width="120" height="10" rx="5" fill="var(--text-secondary)" opacity=".2"/>
+          </svg>
+          <div class="about__badge">
+            <strong>3+</strong> роки<br/>досвіду
+          </div>
+        </div>
+      </div>
+      <div class="about__text reveal">
+        <span class="section__eyebrow">Про мене</span>
+        <h2 class="section__title">Привіт, я <em>Іван</em> 👋</h2>
+        <p>Frontend-розробник з пристрастю до чистого коду та сучасного UX. Спеціалізуюся на створенні адаптивних вебзастосунків, що однаково чудово виглядають на будь-якому пристрої.</p>
+        <p>Мій стек: <strong>HTML5, CSS3/SCSS, JavaScript (ES6+), React, Vue.js, Node.js</strong>. Люблю перетворювати складні ідеї на інтуїтивні та красиві інтерфейси. Відкритий до нових проєктів та колаборацій.</p>
+        <div class="about__tags">
+          <span class="tag">React</span><span class="tag">Vue</span><span class="tag">TypeScript</span>
+          <span class="tag">SCSS</span><span class="tag">Node.js</span><span class="tag">Figma</span>
+          <span class="tag">Git</span><span class="tag">REST API</span>
+        </div>
+        <a href="#contact" class="btn btn--primary" style="margin-top:1.5rem">Зв'язатися зі мною</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════ SKILLS ════════════════════════════════════ -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__eyebrow">Технології</span>
+        <h2 class="section__title">Мої <em>навички</em></h2>
+      </div>
+      <div class="skills__grid">
+        <div class="skill-card reveal" data-delay="0">
+          <div class="skill-card__icon">⚡</div>
+          <h3>Frontend</h3>
+          <p>HTML5, CSS3, JavaScript, TypeScript, React, Vue.js, Tailwind</p>
+        </div>
+        <div class="skill-card reveal" data-delay="100">
+          <div class="skill-card__icon">🛠</div>
+          <h3>Backend</h3>
+          <p>Node.js, Express, REST API, PostgreSQL, MongoDB</p>
+        </div>
+        <div class="skill-card reveal" data-delay="200">
+          <div class="skill-card__icon">🎨</div>
+          <h3>Дизайн</h3>
+          <p>Figma, Adobe XD, UI/UX принципи, анімації, прототипування</p>
+        </div>
+        <div class="skill-card reveal" data-delay="300">
+          <div class="skill-card__icon">🚀</div>
+          <h3>DevOps</h3>
+          <p>Git, GitHub, CI/CD, Docker, Netlify, Vercel, GitHub Pages</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════ PROJECTS ═══════════════════════════════════ -->
+  <section class="section projects" id="projects">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__eyebrow">Портфоліо</span>
+        <h2 class="section__title">Мої <em>проєкти</em></h2>
+      </div>
+      <div class="projects__grid">
+
+        <article class="project-card reveal" data-delay="0"
+          data-title="TaskFlow — менеджер задач"
+          data-desc="Повнофункціональний React-додаток для управління задачами з drag-and-drop, фільтрацією, пріоритетами та хмарною синхронізацією."
+          data-tech="React · TypeScript · Firebase · SCSS"
+          data-link="#">
+          <div class="project-card__img">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="220" fill="var(--surface-2)"/>
+              <rect x="30" y="30" width="340" height="50" rx="8" fill="var(--accent)" opacity=".2"/>
+              <rect x="30" y="30" width="100" height="50" rx="8" fill="var(--accent)" opacity=".6"/>
+              <rect x="30" y="95"  width="160" height="14" rx="7" fill="var(--text-secondary)" opacity=".4"/>
+              <rect x="30" y="118" width="110" height="14" rx="7" fill="var(--text-secondary)" opacity=".3"/>
+              <rect x="30" y="141" width="200" height="14" rx="7" fill="var(--accent2)" opacity=".4"/>
+              <rect x="30" y="164" width="130" height="14" rx="7" fill="var(--text-secondary)" opacity=".2"/>
+              <circle cx="350" cy="55" r="18" fill="var(--accent)" opacity=".8"/>
+              <text x="350" y="61" text-anchor="middle" font-size="16" fill="white">✓</text>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">TaskFlow</h3>
+            <p class="project-card__sub">Менеджер задач</p>
+            <div class="project-card__tech">React · TypeScript · Firebase</div>
+          </div>
+          <button class="project-card__overlay-btn" aria-label="Переглянути проєкт TaskFlow">
+            <span>Переглянути →</span>
+          </button>
+        </article>
+
+        <article class="project-card reveal" data-delay="100"
+          data-title="WeatherPulse — погода"
+          data-desc="Прогноз погоди в реальному часі з геолокацією, 7-денним прогнозом, красивими анімаціями та підтримкою темної теми."
+          data-tech="Vue.js · OpenWeather API · CSS Animations"
+          data-link="#">
+          <div class="project-card__img">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="220" fill="var(--surface-2)"/>
+              <circle cx="200" cy="80" r="55" fill="var(--accent2)" opacity=".25"/>
+              <circle cx="200" cy="80" r="40" fill="var(--accent2)" opacity=".4"/>
+              <circle cx="200" cy="80" r="28" fill="var(--accent2)" opacity=".7"/>
+              <text x="200" y="88" text-anchor="middle" font-size="28" fill="var(--bg)">☀</text>
+              <rect x="30"  y="160" width="50" height="40" rx="6" fill="var(--accent)" opacity=".5"/>
+              <rect x="90"  y="145" width="50" height="55" rx="6" fill="var(--accent)" opacity=".5"/>
+              <rect x="150" y="130" width="50" height="70" rx="6" fill="var(--accent)" opacity=".6"/>
+              <rect x="210" y="145" width="50" height="55" rx="6" fill="var(--accent)" opacity=".4"/>
+              <rect x="270" y="158" width="50" height="42" rx="6" fill="var(--accent)" opacity=".3"/>
+              <rect x="330" y="168" width="40" height="32" rx="6" fill="var(--accent)" opacity=".2"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">WeatherPulse</h3>
+            <p class="project-card__sub">Погодний застосунок</p>
+            <div class="project-card__tech">Vue.js · OpenWeather API</div>
+          </div>
+          <button class="project-card__overlay-btn" aria-label="Переглянути WeatherPulse">
+            <span>Переглянути →</span>
+          </button>
+        </article>
+
+        <article class="project-card reveal" data-delay="200"
+          data-title="ShopLite — інтернет-магазин"
+          data-desc="Легкий інтернет-магазин з кошиком, фільтрацією, пошуком та Stripe-оплатою. Повністю адаптивний, з PWA-підтримкою."
+          data-tech="Next.js · Stripe · Tailwind CSS · PostgreSQL"
+          data-link="#">
+          <div class="project-card__img">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="220" fill="var(--surface-2)"/>
+              <rect x="30"  y="30"  width="100" height="120" rx="10" fill="var(--accent)" opacity=".25"/>
+              <rect x="148" y="30"  width="100" height="120" rx="10" fill="var(--accent)" opacity=".3"/>
+              <rect x="266" y="30"  width="100" height="120" rx="10" fill="var(--accent)" opacity=".25"/>
+              <rect x="45"  y="50"  width="70" height="60" rx="6" fill="var(--accent)" opacity=".5"/>
+              <rect x="163" y="50"  width="70" height="60" rx="6" fill="var(--accent2)" opacity=".5"/>
+              <rect x="281" y="50"  width="70" height="60" rx="6" fill="var(--accent)" opacity=".4"/>
+              <rect x="30"  y="168" width="340" height="30" rx="8" fill="var(--accent2)" opacity=".2"/>
+              <rect x="140" y="174" width="120" height="18" rx="6" fill="var(--accent2)" opacity=".6"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">ShopLite</h3>
+            <p class="project-card__sub">Інтернет-магазин</p>
+            <div class="project-card__tech">Next.js · Stripe · Tailwind</div>
+          </div>
+          <button class="project-card__overlay-btn" aria-label="Переглянути ShopLite">
+            <span>Переглянути →</span>
+          </button>
+        </article>
+
+        <article class="project-card reveal" data-delay="0"
+          data-title="ChatRoom — месенджер"
+          data-desc="Real-time чат з кімнатами, приватними повідомленнями, emoji-реакціями та підтримкою вкладень файлів."
+          data-tech="Socket.io · Node.js · React · MongoDB"
+          data-link="#">
+          <div class="project-card__img">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="220" fill="var(--surface-2)"/>
+              <rect x="30"  y="25"  width="200" height="40" rx="20" fill="var(--accent)" opacity=".6"/>
+              <rect x="170" y="80"  width="200" height="40" rx="20" fill="var(--accent2)" opacity=".5"/>
+              <rect x="30"  y="133" width="180" height="40" rx="20" fill="var(--accent)" opacity=".4"/>
+              <rect x="180" y="185" width="190" height="15" rx="7" fill="var(--surface)" opacity=".5"/>
+              <circle cx="50"  cy="45"  r="14" fill="var(--bg)" opacity=".5"/>
+              <circle cx="360" cy="100" r="14" fill="var(--bg)" opacity=".5"/>
+              <circle cx="50"  cy="153" r="14" fill="var(--bg)" opacity=".5"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">ChatRoom</h3>
+            <p class="project-card__sub">Real-time месенджер</p>
+            <div class="project-card__tech">Socket.io · Node.js · React</div>
+          </div>
+          <button class="project-card__overlay-btn" aria-label="Переглянути ChatRoom">
+            <span>Переглянути →</span>
+          </button>
+        </article>
+
+        <article class="project-card reveal" data-delay="100"
+          data-title="PortfolioGen — генератор"
+          data-desc="Інструмент для швидкого створення портфоліо-сайту через форму. Генерує готовий HTML/CSS код для розміщення на GitHub Pages."
+          data-tech="Vanilla JS · CSS · LocalStorage"
+          data-link="#">
+          <div class="project-card__img">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="220" fill="var(--surface-2)"/>
+              <rect x="30" y="25" width="155" height="170" rx="10" fill="var(--surface)" opacity=".6"/>
+              <rect x="215" y="25" width="155" height="170" rx="10" fill="var(--accent)" opacity=".15"/>
+              <rect x="45"  y="45" width="125" height="10" rx="5" fill="var(--accent)" opacity=".6"/>
+              <rect x="45"  y="65" width="90"  height="8"  rx="4" fill="var(--text-secondary)" opacity=".4"/>
+              <rect x="45"  y="83" width="110" height="8"  rx="4" fill="var(--text-secondary)" opacity=".3"/>
+              <rect x="45"  y="101" width="80" height="8"  rx="4" fill="var(--text-secondary)" opacity=".4"/>
+              <rect x="45"  y="125" width="125" height="28" rx="8" fill="var(--accent)" opacity=".7"/>
+              <rect x="230" y="45" width="125" height="130" rx="8" fill="var(--accent2)" opacity=".2"/>
+              <text x="292" y="118" text-anchor="middle" font-size="36" fill="var(--accent2)" opacity=".7">✦</text>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">PortfolioGen</h3>
+            <p class="project-card__sub">Генератор портфоліо</p>
+            <div class="project-card__tech">Vanilla JS · CSS</div>
+          </div>
+          <button class="project-card__overlay-btn" aria-label="Переглянути PortfolioGen">
+            <span>Переглянути →</span>
+          </button>
+        </article>
+
+        <article class="project-card reveal" data-delay="200"
+          data-title="DevBlog — блог для розробників"
+          data-desc="Платформа для технічних блогів з підсвічуванням коду, Markdown-редактором, тегами та системою коментарів."
+          data-tech="Gatsby · GraphQL · Markdown · Prism.js"
+          data-link="#">
+          <div class="project-card__img">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="220" fill="var(--surface-2)"/>
+              <rect x="30"  y="25" width="240" height="22" rx="6" fill="var(--accent)" opacity=".7"/>
+              <rect x="30"  y="58" width="340" height="10" rx="5" fill="var(--text-secondary)" opacity=".3"/>
+              <rect x="30"  y="76" width="290" height="10" rx="5" fill="var(--text-secondary)" opacity=".25"/>
+              <rect x="30"  y="94" width="320" height="10" rx="5" fill="var(--text-secondary)" opacity=".2"/>
+              <rect x="30"  y="118" width="340" height="60" rx="8" fill="var(--surface)" opacity=".5"/>
+              <rect x="45"  y="130" width="100" height="8" rx="4" fill="var(--accent2)" opacity=".6"/>
+              <rect x="45"  y="147" width="200" height="8" rx="4" fill="var(--text-secondary)" opacity=".3"/>
+              <rect x="45"  y="163" width="150" height="8" rx="4" fill="var(--text-secondary)" opacity=".2"/>
+              <rect x="30"  y="190" width="80" height="14" rx="7" fill="var(--accent)" opacity=".4"/>
+              <rect x="120" y="190" width="60" height="14" rx="7" fill="var(--accent2)" opacity=".3"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">DevBlog</h3>
+            <p class="project-card__sub">Технічна блог-платформа</p>
+            <div class="project-card__tech">Gatsby · GraphQL · Markdown</div>
+          </div>
+          <button class="project-card__overlay-btn" aria-label="Переглянути DevBlog">
+            <span>Переглянути →</span>
+          </button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ MODAL ═══════════════════════════════════════ -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal">
+      <button class="modal__close" id="modalClose" aria-label="Закрити">&times;</button>
+      <div class="modal__img" id="modalImg"></div>
+      <div class="modal__body">
+        <h3 class="modal__title" id="modalTitle"></h3>
+        <p  class="modal__desc"  id="modalDesc"></p>
+        <div class="modal__tech" id="modalTech"></div>
+        <a href="#" class="btn btn--primary" id="modalLink" target="_blank" rel="noopener">Відкрити проєкт ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ CONTACT ══════════════════════════════════ -->
+  <section class="section contact" id="contact">
+    <div class="container contact__inner">
+      <div class="contact__info reveal reveal--left">
+        <span class="section__eyebrow">Напишіть мені</span>
+        <h2 class="section__title">Маєте <em>ідею</em>?<br/>Поговімо!</h2>
+        <p>Відкритий до нових проєктів, фрілансу та повної зайнятості. Відповідаю протягом 24 годин.</p>
+        <ul class="contact__list">
+          <li>
+            <span class="contact__icon">✉</span>
+            <a href="mailto:ivan.petryk@example.com">ivan.petryk@example.com</a>
+          </li>
+          <li>
+            <span class="contact__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.929.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </span>
+            <a href="https://github.com/SSglek" target="_blank" rel="noopener">github.com/SSglek</a>
+          </li>
+          <li>
+            <span class="contact__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </span>
+            <a href="https://linkedin.com/in/ivan-petryk" target="_blank" rel="noopener">linkedin.com/in/ivan-petryk</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact__form-wrap reveal">
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="fname">Ваше ім'я</label>
+            <input type="text" id="fname" name="name" placeholder="Іван Петрик" autocomplete="name" />
+            <span class="form-error" id="nameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="femail">Email</label>
+            <input type="email" id="femail" name="email" placeholder="ivan.petryk@example.com" autocomplete="email" />
+            <span class="form-error" id="emailError"></span>
+          </div>
+          <div class="form-group">
+            <label for="fmsg">Повідомлення</label>
+            <textarea id="fmsg" name="message" rows="5" placeholder="Розкажіть про ваш проєкт…"></textarea>
+            <span class="form-error" id="msgError"></span>
+          </div>
+          <div class="form-group form-group--check">
+            <label class="checkbox-label">
+              <input type="checkbox" id="fsave" name="save" checked />
+              <span>Зберегти дані для наступного разу</span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
+            <span class="btn-text">Надіслати повідомлення</span>
+            <span class="btn-loader" hidden>Надсилання…</span>
+          </button>
+          <div class="form-success" id="formSuccess" hidden>
+            <span>✓</span> Повідомлення надіслано! Відповім найближчим часом.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════ FOOTER ═════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">© 2026 Вебстудія Петрика Івана</p>
+      <div class="footer__links">
+        <a href="https://github.com/SSglek"   target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.929.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/ivan-petryk" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="mailto:ivan.petryk@example.com" aria-label="Email">✉</a>
+      </div>
+      <a href="#home" class="footer__top" id="backToTop" aria-label="Вгору">↑</a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/scroll.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
